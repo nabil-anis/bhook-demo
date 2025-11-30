@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bhookbusters — Campus Lunchbox</title>
+
+  <!-- Tailwind (reference uses it; we keep same utilities) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font (same family as your reference) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+
+  <style>
+    /* ---------- Theme variables ---------- */
+    :root {
+      --accent: #ff6b00;
+      /* neon orange */
+      --accent-2: #ff9a4a;
+      --muted: #9ca3af;
+      --bg-dark: #070708;
+      --panel: rgba(255, 255, 255, 0.02);
+      --glass-blur: 10px;
+      --radius: 14px;
+      --max-w: 1280px;
+      --ease: cubic-bezier(.2, .9, .3, 1);
+    }
+
+    :root[data-theme="light"] {
+      --bg-dark: linear-gradient(180deg, #fffaf4, #fff7f0);
+      --panel: rgba(0, 0, 0, 0.02);
+      --muted: #555;
+    }
+
+    /* ---------- Base ---------- */
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg-dark);
+      color: #f5f5f5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background 360ms var(--ease), color 240ms var(--ease);
+      line-height: 1.45;
+      
+    }
+
+    /* wrapper for central content */
+    .wrap {
+      max-width: var(--max-w);
+      margin: 28px auto;
+      padding: 20px;
+    }
+
+    /* top header */
+    header.site-header {
+      background: #000;
+      border-radius: 12px;
+      padding: 12px 18px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand .title {
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 1px;
+      font-size: 1.05rem;
+    }
+
+    .brand .subtitle {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    nav.main-nav ul {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      list-style: none;
+    }
+
+    nav.main-nav a {
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    nav.main-nav a:hover {
+      text-decoration: underline;
+      color: var(--accent-2);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      border-radius: 8px;
+      padding: 8px 12px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 160ms var(--ease), box-shadow 160ms var(--ease);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #0b0b0b;
+      box-shadow: 0 10px 30px rgba(255, 107, 0, 0.12);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .btn-sm {
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    /* hamburger for mobile */
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-size: 1.05rem;
+    }
+
+    @media (max-width:768px) {
+      nav.main-nav ul {
+        display: none;
+      }
+
+      .hamburger {
+        display: inline-block;
+      }
+    }
+
+    /* ---------- hero (like your reference) ---------- */
+    .hero {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding: 36px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero .media {
+      width: 300px;
+      height: 420px;
+      border-radius: 10px;
+      overflow: hidden;
+      object-fit: cover;
+    }
+
+    .hero .center {
+      max-width: 680px;
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: 0.6px;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+    }
+
+    /* keep hero images responsive */
+    @media (max-width:980px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px;
+      }
+
+      .hero .media {
+        width: 260px;
+        height: 320px;
+        margin: 0 auto;
+      }
+    }
+
+    /* ---------- primary menu section (immediately after hero) ---------- */
+    .menu-section {
+      margin-top: 22px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    @media (max-width:980px) {
+      .menu-section {
+        flex-direction: column;
+      }
+    }
+
+    /* left column: content (menu list) */
+    .menu-list-wrap {
+      flex: 1;
+    }
+
+    .menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .menu-title {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .menu-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* menu rows — NOT cards: simple rows aligned horizontally */
+    .menu-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .menu-row img {
+      width: 120px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .menu-info {
+      flex: 1;
+    }
+
+    .menu-info h3 {
+      margin-bottom: 6px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .menu-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .menu-price {
+      min-width: 90px;
+      text-align: right;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    /* on small screens stack menu rows vertically with image on top */
+    @media (max-width:640px) {
+      .menu-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .menu-row img {
+        width: 100%;
+        height: 180px;
+      }
+
+      .menu-price {
+        align-self: flex-end;
+      }
+    }
+
+    /* right column: small info (like reference) */
+    .aside-panel {
+      width: 360px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--panel);
+      backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .aside-panel strong {
+      color: var(--accent);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .aside-panel .small {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* ---------- benefits grid (converted from SDG) ---------- */
+    .benefits {
+      padding: 36px 0;
+    }
+
+    .benefits-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width:1024px) {
+      .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width:640px) {
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .benefit {
+      border-radius: 12px;
+      padding: 18px;
+      color: #fff;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /* different bg colors for variety */
+    .b-1 {
+      background: linear-gradient(180deg, #ff7b3e, #ff6b00);
+    }
+
+    .b-2 {
+      background: linear-gradient(180deg, #ffb347, #ff7b3e);
+      color: #111;
+    }
+
+    .b-3 {
+      background: linear-gradient(180deg, #ffd36b, #ffb347);
+      color: #111;
+    }
+
+    .b-4 {
+      background: linear-gradient(180deg, #ff9a4a, #ff6b00);
+    }
+
+    .b-5 {
+      background: linear-gradient(180deg, #ff6b00, #ff3d00);
+    }
+
+    .b-6 {
+      background: linear-gradient(180deg, #ff8e52, #ff6b00);
+    }
+
+    .benefit h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .benefit p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- contact + form (like reference) ---------- */
+    .contact-section {
+      padding: 28px 0;
+      background: transparent;
+    }
+
+    .contact-card {
+      max-width: 480px;
+      margin: 20px auto;
+      padding: 18px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .contact-card label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .contact-input {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      color: inherit;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* footer */
+    footer.site-footer {
+      background: #050505;
+      padding: 28px;
+      margin-top: 28px;
+      border-radius: 10px;
+      color: var(--muted);
+    }
+
+    /* admin modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 9999;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 220ms var(--ease), visibility 220ms var(--ease);
+    }
+
+    .modal-backdrop.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal {
+      width: min(900px, 96%);
+      border-radius: 12px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      max-height: 86vh;
+      overflow: auto;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .form-row input[type="text"],
+    .form-row input[type="number"],
+    .form-row input[type="file"],
+    .form-row textarea,
+    .form-row input[type="password"] {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.02);
+      color: inherit;
+      flex: 1;
+    }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #0b0b0b;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      z-index: 10010;
+      transform: translateY(16px);
+      opacity: 0;
+      transition: all 240ms var(--ease);
+    }
+
+    .toast.show {
+      transform: none;
+      opacity: 1;
+    }
+
+    /* simple animations helpers */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 420ms var(--ease);
+    }
+
+    .fade-up.in-view {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+  <div class="wrap">
+
+    <!-- HEADER -->
+    <header class="site-header" role="banner" aria-label="Top header">
+      <div class="brand">
+        <div>
+          <div class="title">BHOOK BUSTERS</div>
+          <div class="subtitle">homemade lunchboxes — campus only</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="#menuSection">Menu</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="btn btn-sm btn-ghost" title="Toggle light / dark">
+          <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+        <button id="chefQuick" class="btn btn-sm btn-ghost" title="Chef's quick unlock">🔐 Chef's Key</button>
+        <button id="orderNowHeader" class="btn btn-primary">Order Now</button>
+        <button id="mobileNavBtn" class="hamburger"><i class="fas fa-bars"></i></button>
+      </div>
+    </header>
+
+    <!-- HERO (three-col feel like your reference) -->
+    <main class="hero" role="main" aria-label="Hero section">
+      <img class="media rounded-lg shadow-lg"
+        src="https://www.bhg.com/thmb/VbdUGr3jly0n1ZIRUcquRMJcIMM=/1244x0/filters:no_upscale():strip_icc()/orange-flan-de-queso-RU225559-2edd1fe73d764f5ba6a9a44cffb79ed9.jpg"
+        alt="Homemade lunchbox left">
+      <div class="center">
+        <h1>Hungry for something that actually tastes like food?</h1>
+        <p class="lead">Bhook Busters is a tiny student-run lunchbox service. When the university cafeteria serves
+          disappointment, my friend cooks at home and brings one or two honest dishes for the next day. It's casual,
+          reliable, and very, very tasty.</p>
+        <div class="flex flex-wrap gap-3">
+          <button id="menuCTA" class="btn btn-primary">See Today’s Menu</button>
+          <a href="https://wa.me/923001234567" class="btn btn-ghost">Order on WhatsApp</a>
+        </div>
+        <div style="margin-top:10px; color:var(--muted); font-size:0.92rem;">
+          <em>Pro tip:</em> Tell us tonight — we pack fresh tomorrow morning.
+        </div>
+      </div>
+      <img class="media rounded-lg shadow-lg"
+        src="https://www.babaganosh.org/wp-content/uploads/2022/09/air-fryer-hot-pockets-13.jpg.webp"
+        alt="Homemade lunchbox right">
+    </main>
+
+    <!-- MENU SECTION (prominent, right after hero — not card based) -->
+    <section id="menuSection" class="menu-section fade-up" aria-label="Today's Menu">
+      <div class="menu-list-wrap">
+        <div class="menu-head">
+          <div>
+            <div class="menu-title">Today's Menu</div>
+            <div class="menu-sub">Small, honest selection. Updated nightly.</div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="menuChefKey" class="btn btn-ghost btn-sm">🔑 Chef’s Key</button>
+            <button id="editToggleTop" class="btn btn-ghost btn-sm">✏️ Edit</button>
+          </div>
+        </div>
+
+        <!-- menu rows render dynamically (JS) -->
+        <div id="menuList" aria-live="polite"></div>
+
+        <div style="margin-top:8px; color:var(--muted); font-size:0.9rem;">
+          <strong>Ordering:</strong> Tap "Order on WhatsApp" and message the chef to reserve your box.
+        </div>
+      </div>
+
+      <!-- aside panel (like reference) -->
+      <aside class="aside-panel">
+        <strong>Open • Today</strong>
+        <div class="small">Mon–Fri: 10:00 — 19:00<br />Sat: 11:00 — 17:00 • Sun: Closed</div>
+
+        <div style="margin-top:12px;"><strong style="color:var(--accent)">Pickup & Campus Delivery</strong></div>
+        <div style="margin-top:12px; color:var(--muted)">We prepare small batches — message early to avoid
+          disappointment.</div>
+
+        <div class="mt-4 flex gap-2">
+          <button id="whBtn" class="btn btn-primary">Order on WhatsApp</button>
+          <button id="contactCTA" class="btn btn-ghost">Contact</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- second two-image section (like reference's second main block) -->
+    <section class="max-w-[1280px] mx-auto px-0 py-12 flex flex-col md:flex-row items-center justify-between gap-10">
+      <img class="w-[300px] h-[400px] rounded-lg object-cover"
+        src="https://static.vecteezy.com/system/resources/previews/069/778/477/non_2x/a-chef-cooking-in-a-pan-on-a-stove-monochrome-line-drawing-illustration-isolated-on-a-white-background-free-vector.jpg"
+        alt="Chef cooking">
+      <section class="max-w-xl text-center md:text-left">
+        <h2 class="text-2xl font-bold mb-4">How it works</h2>
+        <p class="text-sm mb-6 leading-relaxed text-gray-300">
+          Simple: the chef cooks a couple of dishes at home, posts the plan in the students’ group, and you reserve a
+          box via WhatsApp. We bring fresh, homely food — no fancy menu, no nonsense.
+        </p>
+        <button id="howBtn"
+          class="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm py-2 px-6 rounded">Reserve a
+          Box</button>
+      </section>
+      <img class="w-[300px] h-[400px] rounded-lg object-cover"
+        src="https://stationers.pk/cdn/shop/files/Portable2LayersAirtightLunchBox2_1024x.jpg?v=1691821882"
+        alt="Lunchbox image">
+    </section>
+
+    <!-- BENEFITS (converted SDG) -->
+    <section id="benefits" class="benefits fade-up" aria-label="Benefits of ordering with us">
+      <h3 class="text-2xl font-semibold text-center mb-8">Why order from Bhook Busters?</h3>
+      <div class="benefits-grid">
+        <div class="benefit b-1">
+          <div>
+            <h4>Homemade & Honest</h4>
+            <p>No mystery ingredients. Just food your friend's mom would approve of.</p>
+          </div>
+          <a class="mt-4 inline-block text-sm font-semibold underline" href="#">Learn more</a>
+        </div>
+
+        <div class="benefit b-2">
+          <div>
+            <h4>Student-Priced</h4>
+            <p>Real portions. Real price. No campus-margin nonsense.</p>
+          </div>
+          <a class="mt-4 inline-block text-sm font-semibold underline" href="#">See prices</a>
+        </div>
+
+        <div class="benefit b-3">
+          <div>
+            <h4>Fresh, Small Batches</h4>
+            <p>Cooked in small batches so everything is fresh — no soggy leftovers here.</p>
+          </div>
+          <a class="mt-4 inline-block text-sm font-semibold underline" href="#">Why it matters</a>
+        </div>
+
+        <div class="benefit b-4">
+          <div>
+            <h4>WhatsApp Ordering</h4>
+            <p>Message the chef, reserve a box — quick, friendly, and personal.</p>
+          </div>
+          <a class="mt-4 inline-block text-sm font-semibold underline" href="#">Order now</a>
+        </div>
+
+        <div class="benefit b-5">
+          <div>
+            <h4>Eco Packaging</h4>
+            <p>Compostable boxes and minimal waste — better for your stomach, better for the planet.</p>
+          </div>
+          <a class="mt-4 inline-block text-sm font-semibold underline" href="#">Packaging</a>
+        </div>
+
+        <div class="benefit b-6">
+          <div>
+            <h4>Community First</h4>
+            <p>We’re your friends cooking for you — support local, eat well, repeat.</p>
+          </div>
+          <a class="mt-4 inline-block text-sm font-semibold underline" href="#">Meet the chef</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & form (with map-like background layout similar to reference) -->
+    <section id="contact" class="contact-section fade-up" aria-label="Contact">
+      <div class="max-w-7xl mx-auto px-4">
+        <h3 class="text-center text-2xl font-semibold mb-6">Get in touch</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <p class="mb-4 text-gray-300">Quick contacts: <br /> WhatsApp: <strong>+92 300 1234567</strong><br /> Email:
+              <strong>info@bhookbusters.local</strong></p>
+            <p class="text-gray-400">Want to join the chef’s circle? DM on Instagram or message the WhatsApp group.</p>
+          </div>
+
+          <!-- contact form (reference formsubmit pattern) -->
+          <div>
+            <div class="contact-card">
+              <form id="contactForm" action="https://formsubmit.co/your-email@example.com" method="POST">
+                <label for="email">Email</label>
+                <input id="email" class="contact-input" type="email" name="email" required />
+                <label for="message">Message</label>
+                <textarea id="message" class="contact-input" name="message" rows="6" required></textarea>
+                <button type="submit" class="btn btn-primary w-full mt-3">Send</button>
+              </form>
+              <p class="mt-3 text-xs text-gray-400">We reply quickly — except on Sundays, we nap.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer mt-8" role="contentinfo">
+      <div class="max-w-[1280px] mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="text-white font-semibold mb-3">Bhook Busters</h4>
+          <p class="text-gray-400">Homemade lunchboxes for hungry students. Not a restaurant — just a friend with good
+            taste.</p>
+          <p class="text-gray-500 mt-3">© 2025 Bhook Busters</p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-3">Links</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#menuSection" class="hover:underline">Menu</a></li>
+            <li><a href="#benefits" class="hover:underline">Benefits</a></li>
+            <li><a href="#about" class="hover:underline">About</a></li>
+            <li><a href="#contact" class="hover:underline">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-3">Follow</h4>
+          <div class="flex gap-3 text-white">
+            <a href="#" aria-label="Instagram" class="hover:text-orange-400"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook" class="hover:text-orange-400"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="WhatsApp" class="hover:text-orange-400"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div> <!-- wrap -->
+
+  <!-- ADMIN MODAL (frontend-only) -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <h3 id="adminTitle" class="text-xl font-semibold" style="color:var(--accent)">Chef’s Key — Admin</h3>
+      <p class="text-sm" style="color:var(--muted)">Unlock to edit today's menu. This is client-only (localStorage).</p>
+
+      <div style="margin-top:10px;">
+        <label class="text-sm" style="color:var(--muted); display:block;">Password</label>
+        <input id="adminPassword" type="password" placeholder="Enter password"
+          style="width:100%; padding:10px; border-radius:8px; background:rgba(255,255,255,0.02); border:none; color:inherit;" />
+      </div>
+
+      <div class="form-row">
+        <input id="dishName" type="text" placeholder="Dish name (e.g., Chicken Rolls)" />
+        <input id="dishPrice" type="number" placeholder="Price (Rs.)" />
+      </div>
+      <div class="form-row">
+        <input id="dishDesc" type="text" placeholder="Short description (optional)" />
+        <input id="dishImg" type="file" accept="image/*" />
+      </div>
+
+      <div id="changePassArea" style="margin-top:10px; display:none;">
+        <label class="text-sm" style="color:var(--muted)">Change admin password</label>
+        <div class="form-row">
+          <input id="curPass" type="password" placeholder="Current password" />
+          <input id="newPass" type="password" placeholder="New password (min 6 chars)" />
+          <button id="changePassBtn" class="btn btn-ghost">Change</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button id="closeModal" class="btn btn-ghost">Close</button>
+        <button id="unlockBtn" class="btn btn-primary">Unlock</button>
+        <button id="addDishBtn" class="btn btn-primary">Add Dish</button>
+      </div>
+
+      <div style="margin-top:12px; color:var(--muted); font-size:0.9rem;">
+        Note: Menu edits save to your browser. To reset demo, open console and clear <code>localStorage</code> for
+        <code>bb_menu_v5</code>.
+      </div>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================
+       Frontend state & keys
+       ========================= */
+    const LS_MENU = 'bb_menu_v5';
+    const LS_THEME = 'bb_theme_v5';
+    const LS_ADMIN = 'bb_admin_pass_v5';
+
+    let state = { menu: [], theme: localStorage.getItem(LS_THEME) || 'dark' };
+
+    /* demo menu (used if none saved) */
+    const demo = [
+      { id: genId(), name: 'Spaghetti Aglio', price: 140, desc: 'Light, garlicky, with cherry tomatoes.', img: '' },
+      { id: genId(), name: 'Chicken Rolls (2 pcs)', price: 160, desc: 'Crispy, tangy, packed for studies.', img: '' },
+    ];
+
+    function genId() { return 'm' + Math.random().toString(36).slice(2, 9); }
+
+    /* toast util */
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function toast(msg, t = 3000) {
+      clearTimeout(toastTimer);
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), t);
+    }
+
+    /* ensure admin password exists (generate once) */
+    function ensureAdminPassword() {
+      let p = localStorage.getItem(LS_ADMIN);
+      if (!p) {
+        const pw = generatePassword(9);
+        localStorage.setItem(LS_ADMIN, pw);
+        toast('Admin password created: ' + pw + ' (change it in Chef’s Key)', 7000);
+      }
+    }
+    function generatePassword(len = 9) {
+      const chars = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+      let out = '';
+      for (let i = 0; i < len; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+      return out;
+    }
+
+    /* load menu from storage */
+    function load() {
+      try {
+        const raw = localStorage.getItem(LS_MENU);
+        state.menu = raw ? JSON.parse(raw) : demo.slice();
+      } catch (e) { state.menu = demo.slice(); }
+      applyTheme();
+    }
+
+    function saveMenu() { localStorage.setItem(LS_MENU, JSON.stringify(state.menu)); }
+
+    /* render menu rows (non-card) */
+    const menuList = document.getElementById('menuList');
+    let unlocked = false;
+
+    function renderMenu() {
+      menuList.innerHTML = '';
+      if (!state.menu.length) {
+        menuList.innerHTML = '<div style="color:var(--muted)">No dishes listed today — chef might be resting.</div>';
+        return;
+      }
+      state.menu.forEach((it, idx) => {
+        const row = document.createElement('div'); row.className = 'menu-row fade-up'; row.dataset.id = it.id;
+        // image (optional)
+        const img = document.createElement('img'); img.alt = it.name;
+        if (it.img) { img.src = it.img; } else img.src = 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=b3d21f6a6a3f2f3d6ec2a3b6c1b2a6f9';
+        row.appendChild(img);
+
+        // meta
+        const meta = document.createElement('div'); meta.className = 'menu-info';
+        const h = document.createElement('h3'); h.textContent = it.name; h.className = 'editable'; h.contentEditable = false;
+        const p = document.createElement('p'); p.textContent = it.desc; p.className = 'editable'; p.contentEditable = false;
+        meta.appendChild(h); meta.appendChild(p);
+
+        // price + controls
+        const right = document.createElement('div'); right.className = 'menu-price';
+        right.textContent = `Rs. ${it.price}`;
+
+        // small admin controls appended in row (hidden unless unlocked)
+        const ctrlWrap = document.createElement('div'); ctrlWrap.style.marginTop = '8px'; ctrlWrap.style.display = 'flex'; ctrlWrap.style.gap = '8px'; ctrlWrap.style.justifyContent = 'flex-end';
+        const editBtn = document.createElement('button'); editBtn.className = 'btn btn-sm btn-ghost'; editBtn.textContent = 'Edit';
+        const delBtn = document.createElement('button'); delBtn.className = 'btn btn-sm btn-ghost'; delBtn.textContent = 'Delete';
+        editBtn.addEventListener('click', () => {
+          if (!unlocked) { toast("Unlock Chef's Key first."); return; }
+          // make inline editable
+          [h, p].forEach(el => { el.contentEditable = 'true'; el.classList.add('editing'); el.focus(); });
+          toast('Edit text and click outside to save.');
+        });
+        delBtn.addEventListener('click', () => {
+          if (!unlocked) { toast("Unlock Chef's Key first."); return; }
+          if (confirm('Remove this dish?')) { state.menu.splice(idx, 1); saveMenu(); renderMenu(); toast('Removed.'); }
+        });
+        ctrlWrap.appendChild(editBtn); ctrlWrap.appendChild(delBtn);
+
+        // place controls only if unlocked
+        if (unlocked) right.appendChild(ctrlWrap);
+
+        row.appendChild(meta); row.appendChild(right);
+        menuList.appendChild(row);
+
+        // save inline edits on blur
+        row.addEventListener('focusout', (e) => {
+          setTimeout(() => { // small delay to ensure content updated
+            const el = row;
+            const id = el.dataset.id;
+            const item = state.menu.find(x => x.id === id);
+            if (!item) return;
+            const titleNode = el.querySelector('h3');
+            const descNode = el.querySelector('p');
+            if (titleNode) item.name = titleNode.textContent.trim();
+            if (descNode) item.desc = descNode.textContent.trim();
+            saveMenu();
+            toast('Saved locally');
+          }, 120);
+        });
+      });
+    }
+
+    /* ---------- Admin modal flow ---------- */
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const adminPasswordInput = document.getElementById('adminPassword');
+    const dishName = document.getElementById('dishName');
+    const dishPrice = document.getElementById('dishPrice');
+    const dishDesc = document.getElementById('dishDesc');
+    const dishImg = document.getElementById('dishImg');
+
+    document.getElementById('menuChefKey').addEventListener('click', openModal);
+    document.getElementById('chefQuick').addEventListener('click', quickUnlock);
+    document.getElementById('unlockBtn').addEventListener('click', unlockFromModal);
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('addDishBtn').addEventListener('click', addDishFromModal);
+    document.getElementById('editToggleTop').addEventListener('click', toggleInlineEditing);
+
+    function openModal() { modalBackdrop.classList.add('show'); modalBackdrop.setAttribute('aria-hidden', 'false'); adminPasswordInput.focus(); }
+    function closeModal() { modalBackdrop.classList.remove('show'); modalBackdrop.setAttribute('aria-hidden', 'true'); }
+
+    function quickUnlock() {
+      const pw = prompt("Enter Chef's quick key:");
+      const stored = localStorage.getItem(LS_ADMIN) || '';
+      if (pw === stored) { unlocked = true; renderMenu(); toast('Kitchen unlocked — press Edit to enable inline edits'); } else toast('Wrong key.');
+    }
+
+    function unlockFromModal() {
+      const entered = adminPasswordInput.value || '';
+      const stored = localStorage.getItem(LS_ADMIN) || '';
+      if (entered === stored) {
+        unlocked = true;
+        document.getElementById('changePassArea').style.display = 'block';
+        renderMenu();
+        toast('Unlocked. You can now add dishes and enable editing.');
+      } else {
+        toast('Incorrect password.');
+      }
+    }
+
+    async function addDishFromModal() {
+      if (!unlocked) { toast("Unlock first."); return; }
+      const name = (dishName.value || '').trim();
+      const price = Number(dishPrice.value) || 0;
+      const desc = (dishDesc.value || '').trim();
+      let imgData = '';
+      if (dishImg.files && dishImg.files[0]) imgData = await fileToBase64(dishImg.files[0]);
+      if (!name || !price) { toast('Provide name and price'); return; }
+      state.menu.unshift({ id: genId(), name, price, desc, img: imgData });
+      saveMenu(); renderMenu(); toast('Dish added.');
+      // clear
+      dishName.value = ''; dishPrice.value = ''; dishDesc.value = ''; dishImg.value = '';
+    }
+
+    function fileToBase64(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); }); }
+
+    /* change password block inside modal (optional) */
+    const changePassArea = document.getElementById('changePassArea');
+    const changePassBtn = document.getElementById('changePassBtn');
+    const curPass = document.getElementById('curPass');
+    const newPass = document.getElementById('newPass');
+    changePassBtn && changePassBtn.addEventListener('click', () => {
+      const current = curPass.value || ''; const np = newPass.value || '';
+      const stored = localStorage.getItem(LS_ADMIN) || '';
+      if (current !== stored) { toast('Current password incorrect'); return; }
+      if (np.length < 6) { toast('New password too short'); return; }
+      localStorage.setItem(LS_ADMIN, np);
+      curPass.value = ''; newPass.value = '';
+      toast('Admin password changed.');
+    });
+
+    /* toggle inline editing for all menu items */
+    function toggleInlineEditing() {
+      if (!unlocked) { toast("Unlock Chef's Key first."); return; }
+      const nodes = document.querySelectorAll('.menu-row .editable');
+      let anyEditable = [...nodes].some(n => n.contentEditable === 'true');
+      nodes.forEach(n => { n.contentEditable = anyEditable ? 'false' : 'true'; if (!anyEditable) n.classList.add('editing'); else n.classList.remove('editing'); });
+      toast(anyEditable ? 'Editing paused' : 'Inline editing enabled');
+    }
+
+    /* theme handling */
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    themeToggle.addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      applyTheme();
+    });
+
+    function applyTheme() {
+      const t = state.theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem(LS_THEME, state.theme);
+      themeIcon.className = state.theme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+      // small body color change
+      if (state.theme === 'light') { document.body.style.color = '#111'; } else document.body.style.color = '#f5f5f5';
+    }
+
+    /* contact & CTAs wiring */
+    document.getElementById('menuCTA').addEventListener('click', () => document.getElementById('menuSection').scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('menuCTA').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('menuSection').scrollIntoView({ behavior: 'smooth' }); });
+    document.getElementById('whBtn').addEventListener('click', () => window.open('https://wa.me/923001234567', '_blank'));
+    document.getElementById('orderNowHeader').addEventListener('click', () => window.open('https://wa.me/923001234567', '_blank'));
+    document.getElementById('contactCTA').addEventListener('click', () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }));
+
+    // contact form simple UX (prevent default for demo)
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value || '';
+      toast('Thanks — message received. We’ll reply soon.');
+      this.reset();
+    });
+
+    /* intersection observer for fade-in */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) en.target.classList.add('in-view');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => {
+      io.observe(el);
+    });
+
+    /* keyboard shortcut save (ctrl/cmd + s) to persist menu */
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveMenu(); toast('Menu saved locally'); }
+    });
+
+    /* quick unlock on first load if default password is known */
+    function boot() {
+      ensureAdminPassword();
+      load();
+      renderMenu();
+      applyTheme();
+      // show a friendly note if menu is demo
+      if (!localStorage.getItem(LS_MENU)) toast('Demo menu loaded — use Chef’s Key to edit.');
+    }
+    boot();
+
+  </script>
+</body>
+
+</html>
+<!-- 💬 Floating Chatbot Button -->
+<button id="chat-toggle" class="fixed bottom-6 right-6 bg-yellow-500 hover:bg-yellow-600 text-white rounded-full p-4 shadow-lg transition-all duration-300">
+  💬
+</button>
+
+<!-- 🧠 Chatbot Window -->
+<div id="chat-window" class="hidden fixed bottom-20 right-6 w-80 bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden flex flex-col">
+  <div class="bg-yellow-500 text-white p-3 font-semibold flex justify-between items-center">
+    <span>Study Buddy 🤖</span>
+    <button id="chat-close" class="text-white text-lg leading-none">&times;</button>
+  </div>
+  
+  <div id="chat-messages" class="flex-1 p-3 space-y-2 overflow-y-auto text-sm">
+    <div class="bg-gray-100 p-2 rounded-lg text-gray-700 self-start w-fit max-w-[80%]">
+      Hey there 👋 I’m your Study Buddy! Ask me anything.
+    </div>
+  </div>
+  
+  <form id="chat-form" class="p-3 border-t border-gray-200 flex">
+    <input id="chat-input" type="text" placeholder="Type a message..." class="flex-1 border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+    <button type="submit" class="ml-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg px-4 py-2">Send</button>
+  </form>
+</div>
+
+<!-- ⚙️ Chatbot Script -->
+<script>
+  const chatToggle = document.getElementById("chat-toggle");
+  const chatWindow = document.getElementById("chat-window");
+  const chatClose = document.getElementById("chat-close");
+  const chatForm = document.getElementById("chat-form");
+  const chatInput = document.getElementById("chat-input");
+  const chatMessages = document.getElementById("chat-messages");
+
+  // Toggle Chat Window
+  chatToggle.addEventListener("click", () => chatWindow.classList.toggle("hidden"));
+  chatClose.addEventListener("click", () => chatWindow.classList.add("hidden"));
+
+  // Add messages and connect to backend
+  chatForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const message = chatInput.value.trim();
+    if (!message) return;
+
+    appendMessage(message, "user");
+    chatInput.value = "";
+
+    appendMessage("Thinking...", "bot-temp");
+
+    try {
+      const response = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ message }),
+      });
+      
+      const data = await response.json();
+      document.querySelector(".bot-temp")?.remove();
+      
+      if (data.reply) appendMessage(data.reply, "bot");
+      else appendMessage("Hmm... I couldn’t understand that 🤔", "bot");
+      
+    } catch (err) {
+      document.querySelector(".bot-temp")?.remove();
+      appendMessage("⚠️ Server error. Try again later.", "bot");
+    }
+  });
+
+  function appendMessage(text, sender) {
+    const msg = document.createElement("div");
+    msg.className = `p-2 rounded-lg max-w-[80%] ${
+      sender === "user"
+        ? "bg-yellow-100 self-end text-right ml-auto"
+        : sender === "bot-temp"
+        ? "bg-gray-100 text-gray-500 self-start w-fit"
+        : "bg-gray-100 text-gray-700 self-start w-fit"
+    }`;
+    msg.textContent = text;
+    chatMessages.appendChild(msg);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+</script>
